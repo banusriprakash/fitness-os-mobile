@@ -1,0 +1,7 @@
+seed_data/
+*.csv
+*.db
+*.sqlite
+.venv/
+__pycache__/
+mobile/build/

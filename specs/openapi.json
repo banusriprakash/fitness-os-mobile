@@ -1,0 +1,2476 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Continuous Fitness OS API",
+    "description": "Production FastAPI backend for Continuous Fitness OS",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/bootstrap": {
+      "get": {
+        "tags": [
+          "bootstrap"
+        ],
+        "summary": "Get Bootstrap",
+        "operationId": "get_bootstrap_api_v1_bootstrap_get",
+        "parameters": [
+          {
+            "name": "target_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Bootstrap Api V1 Bootstrap Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "put": {
+        "tags": [
+          "bootstrap"
+        ],
+        "summary": "Update Config",
+        "operationId": "update_config_api_v1_config_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Update Config Api V1 Config Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foods/search": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Search Foods",
+        "operationId": "search_foods_api_v1_foods_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "relevance",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Search Foods Api V1 Foods Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foods/sync": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Sync Catalog",
+        "operationId": "sync_catalog_api_v1_foods_sync_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Sync Catalog Api V1 Foods Sync Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foods": {
+      "post": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Create Custom Food",
+        "operationId": "create_custom_food_api_v1_foods_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Create Custom Food Api V1 Foods Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foods/audit": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Audit Foods",
+        "operationId": "audit_foods_api_v1_foods_audit_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Audit Foods Api V1 Foods Audit Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/logs": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Get Nutrition Logs",
+        "operationId": "get_nutrition_logs_api_v1_nutrition_logs_get",
+        "parameters": [
+          {
+            "name": "log_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Log Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Nutrition Logs Api V1 Nutrition Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Create Nutrition Log",
+        "operationId": "create_nutrition_log_api_v1_nutrition_logs_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NutritionLogCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Nutrition Log Api V1 Nutrition Logs Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/logs/{log_id}": {
+      "delete": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Delete Nutrition Log",
+        "operationId": "delete_nutrition_log_api_v1_nutrition_logs__log_id__delete",
+        "parameters": [
+          {
+            "name": "log_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Log Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Nutrition Log Api V1 Nutrition Logs  Log Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/checklist": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "List Meal Checklist",
+        "operationId": "list_meal_checklist_api_v1_nutrition_checklist_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Meal Checklist Api V1 Nutrition Checklist Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/checklist/{day_number}": {
+      "put": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Update Meal Checklist",
+        "operationId": "update_meal_checklist_api_v1_nutrition_checklist__day_number__put",
+        "parameters": [
+          {
+            "name": "day_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Day Number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklistUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Meal Checklist Api V1 Nutrition Checklist  Day Number  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/checklist/{day_number}/auto-fill": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Auto Fill Meal Checklist",
+        "operationId": "auto_fill_meal_checklist_api_v1_nutrition_checklist__day_number__auto_fill_post",
+        "parameters": [
+          {
+            "name": "day_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Day Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Auto Fill Meal Checklist Api V1 Nutrition Checklist  Day Number  Auto Fill Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/diet-matrix": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "List Diet Matrix",
+        "operationId": "list_diet_matrix_api_v1_nutrition_diet_matrix_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Diet Matrix Api V1 Nutrition Diet Matrix Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Create Diet Matrix Item",
+        "operationId": "create_diet_matrix_item_api_v1_nutrition_diet_matrix_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DietMatrixIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Create Diet Matrix Item Api V1 Nutrition Diet Matrix Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/diet-matrix/{item_id}": {
+      "put": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Update Diet Matrix Item",
+        "operationId": "update_diet_matrix_item_api_v1_nutrition_diet_matrix__item_id__put",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DietMatrixIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Diet Matrix Item Api V1 Nutrition Diet Matrix  Item Id  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Delete Diet Matrix Item",
+        "operationId": "delete_diet_matrix_item_api_v1_nutrition_diet_matrix__item_id__delete",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Diet Matrix Item Api V1 Nutrition Diet Matrix  Item Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workout-plan": {
+      "get": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Get Workout Plan",
+        "operationId": "get_workout_plan_api_v1_workout_plan_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Workout Plan Api V1 Workout Plan Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Update Workout Plan",
+        "operationId": "update_workout_plan_api_v1_workout_plan_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutPlanUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Update Workout Plan Api V1 Workout Plan Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workout-plan/apply-split": {
+      "post": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Apply Split",
+        "operationId": "apply_split_api_v1_workout_plan_apply_split_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplySplitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Apply Split Api V1 Workout Plan Apply Split Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workouts/logs": {
+      "get": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Get Workout Logs",
+        "operationId": "get_workout_logs_api_v1_workouts_logs_get",
+        "parameters": [
+          {
+            "name": "log_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Log Date"
+            }
+          },
+          {
+            "name": "split_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Workout Logs Api V1 Workouts Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Upsert Workout Log",
+        "operationId": "upsert_workout_log_api_v1_workouts_logs_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutLogCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Upsert Workout Log Api V1 Workouts Logs Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/strength/prs": {
+      "get": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Get Strength Prs",
+        "operationId": "get_strength_prs_api_v1_strength_prs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Strength Prs Api V1 Strength Prs Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workouts/skip-day": {
+      "post": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Skip Workout Day",
+        "operationId": "skip_workout_day_api_v1_workouts_skip_day_post",
+        "parameters": [
+          {
+            "name": "log_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Log Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Skip Workout Day Api V1 Workouts Skip Day Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/strength/benchmarks": {
+      "get": {
+        "tags": [
+          "workouts"
+        ],
+        "summary": "Get Strength Benchmarks",
+        "operationId": "get_strength_benchmarks_api_v1_strength_benchmarks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Strength Benchmarks Api V1 Strength Benchmarks Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-logs": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "List Daily Logs",
+        "operationId": "list_daily_logs_api_v1_daily_logs_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Date"
+            }
+          },
+          {
+            "name": "logged_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Logged Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Daily Logs Api V1 Daily Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Upsert Daily Log",
+        "operationId": "upsert_daily_log_api_v1_daily_logs_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyLogUpsert"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Upsert Daily Log Api V1 Daily Logs Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/overview": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Get Analytics Overview",
+        "operationId": "get_analytics_overview_api_v1_analytics_overview_get",
+        "parameters": [
+          {
+            "name": "ref_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ref Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Analytics Overview Api V1 Analytics Overview Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/weekly-trends": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Get Weekly Trends",
+        "operationId": "get_weekly_trends_api_v1_analytics_weekly_trends_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Weekly Trends Api V1 Analytics Weekly Trends Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/body-measurements": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "List Body Measurements",
+        "operationId": "list_body_measurements_api_v1_body_measurements_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Body Measurements Api V1 Body Measurements Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Upsert Body Measurement",
+        "operationId": "upsert_body_measurement_api_v1_body_measurements_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BodyMeasurementCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Upsert Body Measurement Api V1 Body Measurements Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/body-measurements/{measurement_id}": {
+      "delete": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Delete Body Measurement",
+        "operationId": "delete_body_measurement_api_v1_body_measurements__measurement_id__delete",
+        "parameters": [
+          {
+            "name": "measurement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Measurement Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Body Measurement Api V1 Body Measurements  Measurement Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/budget/entries": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "List Budget Entries",
+        "operationId": "list_budget_entries_api_v1_budget_entries_get",
+        "parameters": [
+          {
+            "name": "month_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Budget Entries Api V1 Budget Entries Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Create Budget Entry",
+        "operationId": "create_budget_entry_api_v1_budget_entries_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetEntryCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Budget Entry Api V1 Budget Entries Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/budget/entries/{entry_id}": {
+      "delete": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Delete Budget Entry",
+        "operationId": "delete_budget_entry_api_v1_budget_entries__entry_id__delete",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Budget Entry Api V1 Budget Entries  Entry Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/budget/weekly-ledger": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Get Weekly Budget Ledger",
+        "description": "52-week financial & Protein ROI ledger matching specs/02_formulas.md E1.",
+        "operationId": "get_weekly_budget_ledger_api_v1_budget_weekly_ledger_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Weekly Budget Ledger Api V1 Budget Weekly Ledger Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApplySplitRequest": {
+        "properties": {
+          "template_id": {
+            "$ref": "#/components/schemas/SplitTemplateId"
+          },
+          "target_training_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 7.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Training Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "template_id"
+        ],
+        "title": "ApplySplitRequest"
+      },
+      "BodyMeasurementCreate": {
+        "properties": {
+          "measured_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Measured Date"
+          },
+          "week_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Number"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg"
+          },
+          "navel_in": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Navel In"
+          },
+          "chest_in": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chest In"
+          },
+          "right_bicep_in": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right Bicep In"
+          },
+          "right_thigh_in": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right Thigh In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "measured_date"
+        ],
+        "title": "BodyMeasurementCreate"
+      },
+      "BudgetCategory": {
+        "type": "string",
+        "enum": [
+          "Chicken (\u20b9)",
+          "Eggs (\u20b9)",
+          "Oats/Rice (\u20b9)",
+          "Whey (\u20b9)",
+          "Misc (\u20b9)"
+        ],
+        "title": "BudgetCategory"
+      },
+      "BudgetEntryCreate": {
+        "properties": {
+          "client_entry_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Entry Id"
+          },
+          "entry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Entry Date"
+          },
+          "category": {
+            "$ref": "#/components/schemas/BudgetCategory"
+          },
+          "amount_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Inr"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entry_date",
+          "category",
+          "amount_inr"
+        ],
+        "title": "BudgetEntryCreate"
+      },
+      "ChecklistUpdate": {
+        "properties": {
+          "pre_workout": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Workout"
+          },
+          "breakfast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakfast"
+          },
+          "lunch": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lunch"
+          },
+          "snack": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snack"
+          },
+          "dinner": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dinner"
+          }
+        },
+        "type": "object",
+        "title": "ChecklistUpdate"
+      },
+      "ConfigUpdateRequest": {
+        "properties": {
+          "settings": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Settings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "settings"
+        ],
+        "title": "ConfigUpdateRequest"
+      },
+      "DailyLogUpsert": {
+        "properties": {
+          "log_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Log Date"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "workout_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkoutStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sleep_hrs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 24.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Hrs"
+          },
+          "water_l": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water L"
+          },
+          "soreness": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soreness"
+          },
+          "digestion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DigestionStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resting_hr": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 220.0,
+                "minimum": 25.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_date"
+        ],
+        "title": "DailyLogUpsert"
+      },
+      "DayType": {
+        "type": "string",
+        "enum": [
+          "TRAINING",
+          "REST",
+          "ACTIVE_RECOVERY"
+        ],
+        "title": "DayType"
+      },
+      "DietMatrixIn": {
+        "properties": {
+          "meal_slot": {
+            "type": "string",
+            "title": "Meal Slot"
+          },
+          "food_name": {
+            "type": "string",
+            "title": "Food Name"
+          },
+          "quantity_label": {
+            "type": "string",
+            "title": "Quantity Label",
+            "default": "100g"
+          },
+          "prep_type": {
+            "type": "string",
+            "title": "Prep Type",
+            "default": "Raw"
+          },
+          "protein_g": {
+            "type": "number",
+            "title": "Protein G",
+            "default": 0.0
+          },
+          "calories_kcal": {
+            "type": "number",
+            "title": "Calories Kcal",
+            "default": 0.0
+          },
+          "swap_idea": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Swap Idea"
+          }
+        },
+        "type": "object",
+        "required": [
+          "meal_slot",
+          "food_name"
+        ],
+        "title": "DietMatrixIn"
+      },
+      "DigestionStatus": {
+        "type": "string",
+        "enum": [
+          "Good",
+          "Fair",
+          "Bad",
+          "Bloated"
+        ],
+        "title": "DigestionStatus"
+      },
+      "FoodCreate": {
+        "properties": {
+          "food_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Id"
+          },
+          "food_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Food Name"
+          },
+          "default_unit": {
+            "type": "string",
+            "title": "Default Unit",
+            "default": "100g"
+          },
+          "carbs_g": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Carbs G"
+          },
+          "fat_g": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fat G"
+          },
+          "protein_g": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Protein G"
+          },
+          "calories_kcal": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Calories Kcal"
+          },
+          "base_gram_weight": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Base Gram Weight",
+            "default": 100.0
+          },
+          "category_tag": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Category Tag"
+          },
+          "prep_tag": {
+            "type": "string",
+            "title": "Prep Tag",
+            "default": "RAW / READY"
+          },
+          "verification_status": {
+            "type": "string",
+            "title": "Verification Status",
+            "default": "ESTIMATED_HOMEMADE"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "prep_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prep Method"
+          },
+          "fiber_100g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiber 100G"
+          },
+          "data_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Source",
+            "default": "RECIPE_CALC"
+          },
+          "is_zero_cal_mineral": {
+            "type": "boolean",
+            "title": "Is Zero Cal Mineral",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "food_name",
+          "carbs_g",
+          "fat_g",
+          "protein_g",
+          "calories_kcal",
+          "category_tag"
+        ],
+        "title": "FoodCreate"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntensityType": {
+        "type": "string",
+        "enum": [
+          "RPE",
+          "RIR",
+          "PCT_1RM"
+        ],
+        "title": "IntensityType"
+      },
+      "LoadUnit": {
+        "type": "string",
+        "enum": [
+          "LBS",
+          "KG"
+        ],
+        "title": "LoadUnit"
+      },
+      "NutritionLogCreate": {
+        "properties": {
+          "client_entry_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Entry Id"
+          },
+          "log_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Log Date"
+          },
+          "slot": {
+            "type": "string",
+            "title": "Slot",
+            "default": "Breakfast"
+          },
+          "food_id": {
+            "type": "string",
+            "title": "Food Id"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          },
+          "unit_key": {
+            "type": "string",
+            "title": "Unit Key",
+            "default": "g"
+          },
+          "logged_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logged At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_date",
+          "food_id",
+          "quantity"
+        ],
+        "title": "NutritionLogCreate"
+      },
+      "SplitTemplateId": {
+        "type": "string",
+        "enum": [
+          "PPL",
+          "BRO_SPLIT",
+          "UPPER_LOWER",
+          "FULL_BODY",
+          "ARNOLD",
+          "PHUL",
+          "PHAT",
+          "CUSTOM"
+        ],
+        "title": "SplitTemplateId"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WorkoutDayIn": {
+        "properties": {
+          "day_id": {
+            "type": "string",
+            "title": "Day Id"
+          },
+          "day_order": {
+            "type": "integer",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Day Order"
+          },
+          "day_label": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Day Label"
+          },
+          "day_type": {
+            "$ref": "#/components/schemas/DayType",
+            "default": "TRAINING"
+          },
+          "template_id": {
+            "type": "string",
+            "title": "Template Id",
+            "default": "PPL"
+          },
+          "muscle_groups_csv": {
+            "type": "string",
+            "title": "Muscle Groups Csv",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "day_id",
+          "day_order",
+          "day_label"
+        ],
+        "title": "WorkoutDayIn"
+      },
+      "WorkoutExerciseIn": {
+        "properties": {
+          "exercise_id": {
+            "type": "string",
+            "title": "Exercise Id"
+          },
+          "day_id": {
+            "type": "string",
+            "title": "Day Id"
+          },
+          "exercise_order": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Exercise Order"
+          },
+          "exercise_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Exercise Name"
+          },
+          "primary_muscle": {
+            "type": "string",
+            "title": "Primary Muscle"
+          },
+          "secondary_muscle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary Muscle"
+          },
+          "target_sets": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Target Sets"
+          },
+          "target_reps": {
+            "type": "string",
+            "title": "Target Reps",
+            "default": "8-12"
+          },
+          "target_load_lbs": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Target Load Lbs",
+            "default": 0.0
+          },
+          "intensity_type": {
+            "$ref": "#/components/schemas/IntensityType",
+            "default": "RPE"
+          },
+          "intensity_target": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Intensity Target",
+            "default": 8.0
+          },
+          "load_unit": {
+            "$ref": "#/components/schemas/LoadUnit",
+            "default": "LBS"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exercise_id",
+          "day_id",
+          "exercise_order",
+          "exercise_name",
+          "primary_muscle",
+          "target_sets"
+        ],
+        "title": "WorkoutExerciseIn"
+      },
+      "WorkoutLogCreate": {
+        "properties": {
+          "day_label": {
+            "type": "string",
+            "title": "Day Label",
+            "default": "Day 1"
+          },
+          "log_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Log Date"
+          },
+          "split_name": {
+            "type": "string",
+            "title": "Split Name"
+          },
+          "exercise_name": {
+            "type": "string",
+            "title": "Exercise Name"
+          },
+          "target_sets": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Target Sets",
+            "default": 3
+          },
+          "target_reps": {
+            "type": "string",
+            "title": "Target Reps",
+            "default": "8-12"
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutSetIn"
+            },
+            "type": "array",
+            "title": "Sets"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_date",
+          "split_name",
+          "exercise_name",
+          "sets"
+        ],
+        "title": "WorkoutLogCreate"
+      },
+      "WorkoutPlanUpdate": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutDayIn"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutExerciseIn"
+            },
+            "type": "array",
+            "title": "Exercises"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days",
+          "exercises"
+        ],
+        "title": "WorkoutPlanUpdate"
+      },
+      "WorkoutSetIn": {
+        "properties": {
+          "set_number": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Set Number"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Weight"
+          },
+          "reps": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reps"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/LoadUnit",
+            "default": "LBS"
+          }
+        },
+        "type": "object",
+        "required": [
+          "set_number",
+          "weight",
+          "reps"
+        ],
+        "title": "WorkoutSetIn"
+      },
+      "WorkoutStatus": {
+        "type": "string",
+        "enum": [
+          "Completed",
+          "Rest",
+          "Skipped"
+        ],
+        "title": "WorkoutStatus"
+      }
+    }
+  }
+}
